@@ -64,3 +64,8 @@ npm run build
 ```
 
 ビルドに接続情報・保存先・外部フォント取得は不要です。`Dockerfile`、`.github/workflows/deploy.yml`、`output: "standalone"` は元の`appthrust/template-nextjs`規約を維持します。`main`へのpushでActionsが`ghcr.io/appthrust/template-biz-approval:edge-<日時>`を生成します。パッケージをpublicにしてからひな形として利用してください。
+
+## ヘルスチェック
+
+`GET /healthz` は認証やデータベース接続なしで `200 ok`（`text/plain`）を返します。
+デプロイ前の起動確認に使うため、`DATABASE_URL` が未設定でも利用できます。
